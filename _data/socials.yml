@@ -1,6 +1,6 @@
 # displayed in this order on the about page
 # cv_pdf is refreshed from assets/pdf/Minyue_Fan_CV_*.pdf by bin/update_cv_pdf.py before each deploy
-cv_pdf: /assets/pdf/Minyue_Fan_CV_1117.pdf
+cv_pdf: /assets/pdf/Minyue_Fan_CV_1201.pdf
 linkedin_username: minyf42
 github_username: minyf42
 email: minyf42@gmail.com

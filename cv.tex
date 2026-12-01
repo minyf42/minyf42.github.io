@@ -1,0 +1,159 @@
+% !TEX TS-program = pdflatex
+% UC Irvine Education version (2026-12-01): built from cv_ucsd.tex.
+% 12-01: trimmed to three pages (four-page version backed up). Content synced with SOP, PHS and personal_website/cv.tex.
+% Teaching & Assessment moved up; LexisNexis adds the group-fairness half (matches PHS);
+% new Community & Service section (Spring Bud, Preuss, community, Xingyu Harbour, EF series).
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+
+\setlist[itemize]{leftmargin=*, itemsep=1pt, topsep=2pt, parsep=0pt}
+\pagenumbering{gobble}
+\renewcommand{\labelitemi}{\scriptsize$\bullet$}
+\hypersetup{colorlinks=true, urlcolor=black, linkcolor=black}
+% Paper-page link: plain black text; PDF viewers show the link cursor on hover
+\newcommand{\paperlink}[2]{\href{#1}{#2}}
+% Project name: bold, linked, with a small arrow so readers see it is clickable
+\newcommand{\projlink}[2]{\textbf{\href{#1}{#2}}\,{\scriptsize$\nearrow$}}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-7pt}\rule{\textwidth}{0.6pt}]
+\titlespacing{\section}{0pt}{9pt}{4pt}
+
+% One-line entry: everything left, dates flush right, wraps cleanly if long
+\newcommand{\entry}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.72\textwidth}\raggedright #1\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.26\textwidth}\raggedleft\textit{#2}\end{minipage}\par\vspace{1pt}}
+% Second line for research entries (institution / advisor), kept on one line
+\newcommand{\affilline}[2]{\noindent #1 \hfill \textit{#2}\par\vspace{1pt}}
+\newcommand{\question}[1]{\noindent\textit{#1}\par\vspace{1pt}}
+
+% -------------------- HEADER --------------------
+\begin{document}
+\RaggedRight
+\begin{center}
+{\LARGE \textbf{Minyue Fan}}\\[4pt]
+\normalsize
+\href{mailto:minyf42@gmail.com}{minyf42@gmail.com} \textbar{}
+\href{https://minyf42.github.io}{minyf42.github.io} \textbar{}
++1 858-381-0613
+\end{center}
+\vspace{2pt}
+
+% -------------------- RESEARCH FOCUS --------------------
+\section*{Research Focus}
+\noindent Individual differences in information integration, measured in both accuracy and cognitive cost, and how texts, interfaces and language models can present information to each reader optimally.\\
+\textbf{Keywords:} Discourse Comprehension $\cdot$ Cognitive Modeling $\cdot$ Educational Measurement $\cdot$ Learning Sciences $\cdot$ Accessibility \& Human--AI Interaction
+
+% -------------------- EDUCATION --------------------
+\section*{Education}
+\noindent
+\textbf{Carnegie Mellon University} \hfill \textit{Pittsburgh, PA} \\
+M.S. in Statistical Practice \textbar{} GPA 4.0/4.0 \hfill \textit{May 2021} \\
+B.S. in Statistics \& Machine Learning \textbar{} GPA 3.7/4.0; Dean's List, final three semesters \hfill \textit{Dec 2019}\\
+\textit{Audited (NYU Shanghai, Fall 2025--Present):} Introduction to Linguistics; Neural Bases of Speech and Language; User Research Fundamentals
+
+% -------------------- RESEARCH EXPERIENCE --------------------
+\section*{Research Experience}
+
+\entry{\textbf{Independent Researcher}, Human--AI Interaction \& Accessibility}{Mar 2026 -- Present}
+\affilline{NYU Shanghai}{Faculty Mentor: Prof.~Hua Shen}
+\question{Do LLM explanations adapted for autistic readers preserve the relations between sentences that comprehension depends on?}
+\begin{itemize}
+    \item Led the project from conception. Compared five LLMs (Gemini 3.1 Flash-Lite, 3 Flash and 3.1 Pro; Llama 3.1 8B; Qwen3 8B) on 32 concept-explanation questions under three prompts: neutral, ``the reader is autistic,'' and ``write plainly and explicitly'' without mentioning autism ($n = 96$ answers per model).
+    \item Autism-disclosed answers were 25--30\% shorter, made by splitting sentences and dropping connectives; readability rose by 10--36 Flesch points while coverage of expected key points fell by 8--31 percentage points in every model. The plain-and-explicit prompt barely moved readability, so the ``easier'' scores came with the label, not with a request for clarity.
+    \item Groundwork: compared human and AI answers to the same questions in the HC3 (about 23,000 question pairs) and M4 corpora; ChatGPT-style answers used deeper clause nesting and more scalar terms (\textit{some}, \textit{often}) that leave meaning for the reader to infer.
+    \item Piloting a PDTB-3-based annotation scheme: three autistic annotators supplied different relations for the same sentence pairs. Next: human annotation of key-point coverage, a discourse-level accessibility metric, comprehension-aligned retraining (RLHF/DPO), and a comprehension study with autistic adults (IRB drafted, pending an autism-research co-investigator).
+\end{itemize}
+
+\vspace{0.3em}
+\entry{\textbf{Research Assistant}, Developmental Cognitive Neuroscience}{Jul 2026 -- Present}
+\affilline{The Chinese University of Hong Kong, Shenzhen}{Advisor: Prof.~Kehui Zhang}
+\question{Does bilingual experience reshape the neural organization of children's English phonological and morphological skills?}
+\begin{itemize}
+    \item Analyze longitudinal fNIRS recordings from 261 children (English monolingual, Spanish--English and Chinese--English bilingual; ages 5--11) during English phonological and morphological awareness tasks, extending Zhang et al. (2024, \textit{Bilingualism: Language and Cognition}).
+    \item Built the preprocessing and quality-control pipeline in MATLAB and Python: motion correction, channel-level signal checks, sample-inclusion rules, and age-matched sensitivity analyses.
+    \item Built an interactive dashboard that gives each child a page for joint review with the PI, with a separate view for switching preprocessing filters, because those choices changed the results.
+    \item Modeled person-specific effective connectivity among 12 bilateral frontotemporal regions with GIMME in R: most connections were individual-specific, children who all passed the task organized it through different networks, and the group network did not differ by language group. Now testing with regression whether network subgroups explain English skills beyond language group and SES (manuscript in preparation).
+\end{itemize}
+
+\vspace{0.3em}
+\entry{\textbf{Pre-doctoral Research Assistant}, Organizational Behavior}{Sep 2025 -- Present}
+\affilline{NYU Stern}{Advisor: Prof.~Julia Hur}
+\question{Can complaint mechanisms recognize the disability discrimination they exist to redress?}
+\begin{itemize}
+    \item Modeled 3.78M EEOC charge records (2009--2017): cognitive-disability charges were dismissed as ``no cause'' at 1.36$\times$ the odds of physical-disability charges ($p < .005$), controlling for charge type and employer characteristics.
+    \item Proposed an evidentiary-burden account rooted in the low visibility of cognitive disability; designing an attribution-theory experiment, with a dashboard that logs evaluators' full decision trajectories for process-level analysis.
+\end{itemize}
+
+\vspace{0.3em}
+\entry{\textbf{Research Volunteer}, Cognitive Neuroscience of Language, NYU Shanghai (Prof.~Xing Tian)}{Sep 2026 -- Present}
+\noindent Joined to learn experimental paradigms and current methods and theory in the cognitive neuroscience of language: prepare participants and run EEG, eye-tracking, and behavioral sessions, and attend lab meetings on study design.\par
+
+\vspace{0.3em}
+\entry{\textbf{Earlier research}: Pittsburgh Supercomputing Center (CNN optimization on HPC; Dr.~Joel Welling); Amgen Scholar, Kyoto University (hidden Markov models; Prof.~Hiroyuki Ogata)}{2018 -- 2020}
+
+% -------------------- PUBLICATIONS --------------------
+\section*{Publications \& Manuscripts}
+\begin{itemize}
+    \item \textbf{Fan, M.} (preprint). \paperlink{https://minyf42.github.io/papers/internal-native-code/}{The Internal Native Code Hypothesis: Natural Language as a Nonnative First Language in Autistic People}.
+    \item \textbf{Fan, M.}, \& Shen, H. (in progress). \paperlink{https://minyf42.github.io/papers/neuro-friendly-llm/}{Passing the metric, failing the reader: ``Autism-friendly'' LLM rewrites, readability metrics, and comprehension-aligned training}.
+    \item \textbf{Fan, M.}, \& Li, R. (in preparation). \paperlink{https://minyf42.github.io/papers/scoping-review-asd-readability-metrics/}{What makes text readable for autistic readers? A scoping review of metrics, claims, and evidence}. Target: \textit{Autism}.
+    \item \textbf{Fan, M.}, \& Hur, J. D. (in preparation). \paperlink{https://minyf42.github.io/papers/nd-workplace-discrimination/}{Conduct or discrimination? How behavioral manifestations of disability hide workplace discrimination}.
+    \item \textbf{Fan, M.}, Zhang, K., Sun, X., Tardif, T., \& Kovelman, I. (in preparation). \paperlink{https://minyf42.github.io/papers/bilingualism-gimme/}{Cross-linguistic influences on English phonological and morphological network organization in children}.
+    \item Leonard, B., \textbf{Fan, M.}, \& Welling, J. S. (2020). \paperlink{https://dl.acm.org/doi/10.1145/3311790.3399627}{Optimizing a Specialized Convolutional Neural Network in a Supercomputing Environment}. \textit{Proceedings of PEARC '20}; and a companion poster, \paperlink{https://dl.acm.org/doi/10.1145/3311790.3404537}{Using VisIt to Evaluate the Accuracy of a Specialized Convolutional Neural Network}.
+\end{itemize}
+
+% -------------------- TEACHING \& ASSESSMENT --------------------
+\section*{Teaching \& Assessment}
+\entry{\textbf{IELTS Reading \& Writing Instructor} (part-time), Long Island American English School, Shanghai}{Jul 2025 -- Present}
+\noindent Diagnose whether students' lost marks stem from vocabulary, locating information across context, or misreading task conventions, and tailor instruction to each student.\par
+\vspace{0.2em}
+\entry{\textbf{Course Support}, Management \& Organizations, NYU Stern}{Spring 2026}
+\noindent Pilot-tested the midterm for wording that could cost marks independent of course knowledge.\par
+\vspace{0.2em}
+\entry{\textbf{Teaching Assistant}, Carnegie Mellon University (Statistics, Calculus, Chinese)}{Jan 2017 -- May 2021}
+
+% -------------------- INDUSTRY --------------------
+\section*{Industry Experience}
+\entry{\textbf{Data Scientist III}, LexisNexis, Identity Verification R\&D \textbar{} Atlanta, GA}{Feb 2024 -- Mar 2025}
+\noindent Validated high-stakes risk models: whether scores could be trusted for individual cases, and whether new features disproportionately affected less privileged groups (older adults, ethnic minorities, recent graduates).\par
+\vspace{0.2em}
+\entry{\textbf{Data \& Applied Scientist II}, Microsoft, Azure CXP \textbar{} Atlanta, GA}{Jul 2022 -- Sep 2023}
+\noindent Fine-tuned transformers (BERT, GPT-3) for few-shot classification in human-in-the-loop annotation; interviewed users to trace complaints to upstream needs.\par
+\vspace{0.2em}
+\entry{\textbf{Earlier roles}: Data Scientist, TuSimple (driving-pattern classification); Analytics Consultant, Pittsburgh Penguins (Bayesian causal modeling); ML Scientist, Little Moochi}{Dec 2019 -- Jul 2022}
+
+% -------------------- PROJECTS --------------------
+\section*{Selected Projects}
+\entry{\projlink{https://minyf42.github.io/projects/3_autistic_women_ethnography/}{Autistic Women in Professional Roles}: pilot interview study}{Fall 2026 -- Present}
+\noindent Semi-structured interviews with three autistic women professionals on learning access and job tenure; expanding into an ethnographic study with a sociology collaborator (pending IRB).\par
+\vspace{0.2em}
+\entry{\projlink{https://minyf42.github.io/projects/2_capacity_scheduler/}{Capacity-Aware Scheduler}: cognitive accessibility prototype}{Mar 2025 -- Present}
+\noindent Allocates tasks under an explicit cognitive-load budget, surfacing overload rather than absorbing it.\par
+\vspace{0.2em}
+\entry{\projlink{https://minyf42.github.io/projects/1_pragmatic_linter/}{Pragmatic Linter}: cognitive accessibility prototype}{Mar 2025 -- Oct 2025}
+\noindent Made implicit meaning explicit, rendering idiomatic and non-literal language as literal paraphrase with LLMs and syntactic-semantic parsing (C-selection, constituency analysis).\par
+
+% -------------------- COMMUNITY \& SERVICE --------------------
+\section*{Community \& Service}
+\entry{\textbf{Founder}, community of neurodivergent women (16 members); self-funded interviews, reading group, shared strategies for school and work}{Oct 2025 -- Present}
+\entry{\textbf{Volunteer}, Xingyu Harbour, autism support group (parent respite program)}{Aug 2026 -- Present}
+\entry{\textbf{Creator}, \textit{Executive Function, Explained}, Chinese-language science series}{In preparation}
+\entry{\textbf{Volunteer Tutor}, The Preuss School UCSD (physics and mathematics, first-generation students)}{2016}
+\entry{\textbf{Volunteer Tutor}, Spring Bud Outreach Program; initiated weekly handoff meetings among four tutors}{2012 -- 2015}
+
+% -------------------- SKILLS --------------------
+\section*{Skills}
+\noindent
+\textbf{Methods:} Experimental design, fNIRS preprocessing, effective connectivity (GIMME), EEG and eye-tracking data collection, semi-structured interviewing, causal inference (BART, CATE), mixed-effects models, discourse annotation (PDTB-3). \\
+\textbf{ML \& Programming:} Transformers, fine-tuning, LLM pipelines; Python (PyTorch, pandas, scikit-learn, spaCy), R, MATLAB, SQL, PySpark, \LaTeX{}. \\
+\textbf{Languages:} Mandarin Chinese (native), English, Japanese, French, Latin.
+
+\end{document}
